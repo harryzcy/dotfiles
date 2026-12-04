@@ -116,7 +116,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: harryzcy/github-actions/.github/workflows/go.yml@f9b86aec2800aded7063cd8c7249a01c1ca71537 # main
+    uses: harryzcy/github-actions/.github/workflows/go.yml@2ae43e8d3c81b18287d9eb0f6221478fe053698a # main
     with:
       working-directory: dotd
       latest: 1
