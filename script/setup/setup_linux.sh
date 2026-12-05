@@ -102,4 +102,5 @@ if [[ "${NO_INSTALL}" != "true" ]]; then
   fi
 fi
 configure_git "${src_dir}"
+configure_ssh
 configure_zsh "${src_dir}"
