@@ -35,3 +35,6 @@ release
 # Go
 coverage/*
 !coverage/main.tmpl
+
+# Cloudflare Wrangler local state
+.wrangler
