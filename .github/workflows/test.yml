@@ -17,7 +17,7 @@ jobs:
       macos_any_changed: ${{ steps.changed-files.outputs.macos_any_changed }}
       linux_any_changed: ${{ steps.changed-files.outputs.linux_any_changed }}
     steps:
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
 
@@ -60,7 +60,7 @@ jobs:
             dev: false
 
     steps:
-      - uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
 
@@ -111,12 +111,44 @@ jobs:
           make test
         shell: zsh {0}
 
+  unit:
+    name: Unit Test
+    needs: detect-files
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [macos-26, ubuntu-26.04]
+    env:
+      CHANGED: ${{ (startsWith(matrix.os, 'macos') && needs.detect-files.outputs.macos_any_changed) || (startsWith(matrix.os, 'ubuntu') && needs.detect-files.outputs.linux_any_changed) }}
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
+      - name: Checkout
+        if: env.CHANGED == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Bats
+        if: env.CHANGED == 'true'
+        uses: bats-core/bats-action@3566550e0f594451ac0f58fcbfdeca93aa29a45e # 4.1.0
+        with:
+          bats-version: 1.14.0
+          support-install: false
+          assert-install: false
+          detik-install: false
+          file-install: false
+
+      - name: Run unit tests
+        if: env.CHANGED == 'true'
+        run: make test-unit
+
   go:
     name: Go Test
     permissions:
       contents: read
       id-token: write
-    uses: harryzcy/github-actions/.github/workflows/go.yml@2ae43e8d3c81b18287d9eb0f6221478fe053698a # main
+    uses: harryzcy/github-actions/.github/workflows/go.yml@aa7f60a1647db8f977996695e58c0140fef66e53 # main
     with:
       working-directory: dotd
       latest: 1
