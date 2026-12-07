@@ -5,6 +5,21 @@
   "customManagers": [
     {
       "customType": "regex",
+      "description": "Homebrew install script pinned to a commit",
+      "managerFilePatterns": [
+        "/^install$/",
+        "/^script/setup/util_macos\\.sh$/"
+      ],
+      "matchStrings": [
+        "https://raw\\.githubusercontent\\.com/Homebrew/install/(?<currentDigest>[0-9a-f]{40})/install\\.sh"
+      ],
+      "depNameTemplate": "Homebrew/install",
+      "packageNameTemplate": "https://github.com/Homebrew/install",
+      "currentValueTemplate": "main",
+      "datasourceTemplate": "git-refs"
+    },
+    {
+      "customType": "regex",
       "managerFilePatterns": [
         "/^\\.github/workflows/.+\\.ya?ml$/"
       ],
@@ -37,6 +52,17 @@
         "gomod"
       ],
       "commitMessagePrefix": "[dotd]"
+    },
+    {
+      "description": "Homebrew/install moves several times a week, so bump it monthly",
+      "matchDepNames": [
+        "Homebrew/install"
+      ],
+      "schedule": [
+        "* * 1 * *"
+      ],
+      "updateNotScheduled": false,
+      "commitMessagePrefix": "[setup]"
     }
   ]
 }
