@@ -12,14 +12,14 @@ permissions:
 jobs:
   super-linter:
     name: Super Linter
-    uses: harryzcy/github-actions/.github/workflows/linter.yml@79a4cd8c212b2b3b4600387355eda5af20a47b80 # main
+    uses: harryzcy/github-actions/.github/workflows/linter.yml@aa7f60a1647db8f977996695e58c0140fef66e53 # main
 
   shell-lint:
     name: Shell Lint
-    uses: harryzcy/github-actions/.github/workflows/shell-lint.yml@79a4cd8c212b2b3b4600387355eda5af20a47b80 # main
+    uses: harryzcy/github-actions/.github/workflows/shell-lint.yml@aa7f60a1647db8f977996695e58c0140fef66e53 # main
 
   go-lint:
     name: Go Lint
-    uses: harryzcy/github-actions/.github/workflows/golangci-lint.yml@79a4cd8c212b2b3b4600387355eda5af20a47b80 # main
+    uses: harryzcy/github-actions/.github/workflows/golangci-lint.yml@aa7f60a1647db8f977996695e58c0140fef66e53 # main
     with:
       working-directory: dotd

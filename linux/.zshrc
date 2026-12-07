@@ -20,12 +20,16 @@ plugins=(
   kubectl
 )
 
+platform_dir=$(dirname "$(realpath "$HOME/.zshrc")")
+export DOTFILE_DIR="$(dirname "$platform_dir")"
+
+# plugins skip loading if their command isn't on PATH yet
+typeset -U path
+path+=("$DOTFILE_DIR/dot/bin")
+
 source $ZSH/oh-my-zsh.sh
 
 # User configuration
-
-platform_dir=$(dirname "$(realpath "$HOME/.zshrc")")
-export DOTFILE_DIR="$(dirname "$platform_dir")"
 
 export GPG_TTY=$(tty)
 
@@ -44,6 +48,16 @@ if [[ "$IS_DEV_MACHINE" = true ]]; then
   source $DOTFILE_DIR/linux/dev.environments.zsh
 else
   export DOWNLOAD_DIR="$HOME"
+fi
+
+# warn about a pending reboot in terminals; VS Code also runs zsh in the
+# background to read the environment, which must stay silent
+if [[ -o interactive && -t 1 && -z "$VSCODE_RESOLVING_ENVIRONMENT" && -f /var/run/reboot-required ]]; then
+  () {
+    local -a pkgs
+    [[ -r /var/run/reboot-required.pkgs ]] && pkgs=(${(fu)"$(</var/run/reboot-required.pkgs)"})
+    print -P "%F{yellow}*** System restart required ***%f${pkgs:+ (${(j:, :)pkgs})}"
+  }
 fi
 
 if [[ -f "$HOME/.zshrc.local" ]]; then
