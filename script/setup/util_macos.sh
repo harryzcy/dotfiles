@@ -32,7 +32,7 @@ install_dmg() {
     echo "installing $package_name"
     curl -sL -o "/tmp/$package_name.dmg" "$url"
     dir=$(hdiutil attach -nobrowse "/tmp/$package_name.dmg" | tail -1 | sed 's/.*Volumes\///')
-    cp -r "/Volumes/$dir/$package_name.app" /Applications
+    cp -R "/Volumes/$dir/$package_name.app" /Applications
     hdiutil detach -quiet "/Volumes/$package_name"
     rm "/tmp/$package_name.dmg"
   fi
