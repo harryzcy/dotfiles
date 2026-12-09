@@ -108,6 +108,7 @@ if [[ "${NO_INSTALL}" != "true" ]]; then
 fi
 
 configure_git "${DOTFILE_DIR}/macos"
+configure_ssh
 configure_zsh "${DOTFILE_DIR}/macos"
 configure_hammerspoon
 configure_dot_bin
