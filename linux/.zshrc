@@ -15,7 +15,7 @@ plugins=(
   helm
   python
   pip
-  terraform
+  opentofu
   dotenv
   kubectl
 )
