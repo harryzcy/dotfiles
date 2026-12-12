@@ -58,22 +58,6 @@ upgrade_python() {
   uv tool upgrade --all
 }
 
-upgrade_terraform() {
-  source $DOTFILE_DIR/dev/.environments.zsh
-
-  asdf plugin update --all
-
-  # upgrade terraform
-  tf_latest=$(asdf latest terraform)
-  tf_current=$(asdf current terraform --no-header | awk '{print $2}')
-  if [ "$tf_latest" != "$tf_current" ]; then
-    echo "upgrading terraform"
-    asdf install terraform latest
-    asdf set --home terraform latest
-    asdf uninstall terraform "$tf_current"
-  fi
-}
-
 upgrade_cosign() {
   upgrade_release cosign "$(cosign version 2>&1 | awk '$1 == "GitVersion:" { print $2 }' | sed 's/^v//')"
 }
@@ -179,7 +163,6 @@ if [[ "$IS_DEV_MACHINE" = true ]]; then
   upgrade_asdf
   upgrade_node
   upgrade_python
-  upgrade_terraform
   upgrade_cosign
   upgrade_opentofu
 fi
