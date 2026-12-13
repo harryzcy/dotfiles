@@ -139,6 +139,16 @@ jobs:
           detik-install: false
           file-install: false
 
+      - name: Install test tools on Linux
+        if: env.CHANGED == 'true' && startsWith(matrix.os, 'ubuntu')
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y minisign zsh
+
+      - name: Install test tools on macOS
+        if: env.CHANGED == 'true' && startsWith(matrix.os, 'macos')
+        run: brew install gnupg minisign
+
       - name: Run unit tests
         if: env.CHANGED == 'true'
         run: make test-unit
