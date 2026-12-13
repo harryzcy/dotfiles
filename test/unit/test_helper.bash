@@ -82,6 +82,15 @@ serve() {
   fi
 }
 
+# assert_requested <url> succeeds if curl was asked for url, whatever the flags
+assert_requested() {
+  if ! awk -v url="$1" '$1 == "curl" { for (i = 2; i <= NF; i++) if ($i == url) found = 1 } END { exit !found }' "$STUB_LOG"; then
+    printf 'expected curl to request: %s\nstub log:\n' "$1"
+    cat "$STUB_LOG"
+    return 1
+  fi
+}
+
 # assert_log_has <line> succeeds if a stub was called with exactly these arguments
 assert_log_has() {
   if ! grep -qxF -- "$1" "$STUB_LOG"; then
