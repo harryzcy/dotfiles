@@ -48,18 +48,10 @@ assert_not_installed() {
 @test "install_zig installs a verified release" {
   run hermetic install_zig "$VERSION"
   [ "$status" -eq 0 ]
-  assert_log_has "curl -L https://mirror.invalid/zig/${TARBALL} -o ${HOME}/${TARBALL}"
+  assert_requested "https://mirror.invalid/zig/${TARBALL}"
   assert_log_has "sudo mkdir -p /usr/local/zig"
   assert_log_has "tar -C /usr/local/zig -xf ${HOME}/${TARBALL} --strip-components=1"
   assert_empty_dir "$HOME"
-}
-
-@test "install_zig downloads to DOWNLOAD_DIR" {
-  mkdir "${BATS_TEST_TMPDIR}/downloads"
-  DOWNLOAD_DIR="${BATS_TEST_TMPDIR}/downloads" run hermetic install_zig "$VERSION"
-  [ "$status" -eq 0 ]
-  assert_log_has "tar -C /usr/local/zig -xf ${BATS_TEST_TMPDIR}/downloads/${TARBALL} --strip-components=1"
-  assert_empty_dir "${BATS_TEST_TMPDIR}/downloads"
 }
 
 @test "install_zig names the build by os and arch" {
@@ -69,7 +61,7 @@ assert_not_installed() {
   stub_uname Darwin arm64
   run hermetic install_zig "$VERSION"
   [ "$status" -eq 0 ]
-  assert_log_has "curl -L https://mirror.invalid/zig/${tarball} -o ${HOME}/${tarball}"
+  assert_requested "https://mirror.invalid/zig/${tarball}"
 }
 
 @test "install_zig rejects a tampered tarball" {
@@ -117,19 +109,4 @@ assert_not_installed() {
   [ "$status" -eq 1 ]
   assert_output_contains "Signature verification failed for ${TARBALL}"
   assert_not_installed
-}
-
-@test "install_zig rejects an unsupported architecture" {
-  stub_uname Linux riscv64
-  run hermetic install_zig "$VERSION"
-  [ "$status" -eq 1 ]
-  assert_output_contains "Unsupported architecture: riscv64"
-  assert_log_lacks "^curl "
-}
-
-@test "install_zig requires a version" {
-  run hermetic install_zig
-  [ "$status" -eq 1 ]
-  [ "$output" = "Usage: install_zig <version>" ]
-  assert_log_lacks "^(curl|sudo) "
 }

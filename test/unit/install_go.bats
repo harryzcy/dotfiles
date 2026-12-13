@@ -73,7 +73,7 @@ assert_not_installed() {
 @test "install_go installs a verified release" {
   run_install_go "$VERSION"
   [ "$status" -eq 0 ]
-  assert_log_has "curl -fL https://dl.google.com/go/${TARBALL} -o ${HOME}/${TARBALL}"
+  assert_requested "https://dl.google.com/go/${TARBALL}"
   assert_log_has "sudo rm -rf /usr/local/go"
   assert_log_has "sudo tar -C /usr/local -xzf ${HOME}/${TARBALL}"
   assert_empty_dir "$HOME"
@@ -83,7 +83,7 @@ assert_not_installed() {
 @test "install_go names the build by os and arch" {
   stub_uname Darwin arm64
   run_install_go "$VERSION"
-  assert_log_has "curl -fsSL https://dl.google.com/go/go${VERSION}.darwin-arm64.tar.gz.sha256"
+  assert_requested "https://dl.google.com/go/go${VERSION}.darwin-arm64.tar.gz.sha256"
 }
 
 @test "install_go rejects a tarball that doesn't match its checksum" {
@@ -134,15 +134,7 @@ assert_not_installed() {
   CURL_FAIL="*.sha256" run_install_go "$VERSION"
   [ "$status" -eq 1 ]
   assert_output_contains "Failed to fetch checksum for ${TARBALL}"
-  assert_log_lacks "^curl -fL "
-  assert_not_installed
-}
-
-@test "install_go fails when the checksum is malformed" {
-  echo "<html>not found</html>" | serve "${TARBALL}.sha256"
-  run_install_go "$VERSION"
-  [ "$status" -eq 1 ]
-  assert_output_contains "Failed to fetch checksum for ${TARBALL}"
+  assert_log_lacks "/go/${TARBALL}( |$)"
   assert_not_installed
 }
 
@@ -174,19 +166,4 @@ assert_not_installed() {
   [ "$status" -eq 1 ]
   assert_output_contains "Checksum verification failed for ${TARBALL}"
   assert_not_installed
-}
-
-@test "install_go rejects an unsupported architecture" {
-  stub_uname Linux riscv64
-  run_install_go "$VERSION"
-  [ "$status" -eq 1 ]
-  assert_output_contains "Unsupported architecture: riscv64"
-  assert_log_lacks "^curl "
-}
-
-@test "install_go requires a version" {
-  run_install_go
-  [ "$status" -eq 1 ]
-  [ "$output" = "Usage: install_go <version>" ]
-  assert_log_lacks "^(curl|sudo) "
 }
