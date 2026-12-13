@@ -52,6 +52,7 @@ else
 fi
 
 check_git && echo "git is installed"
+check_ssh && echo "ssh is configured"
 check_zsh && echo "zsh is installed"
 check_tools && echo "tools are installed"
 check_softwares && echo "softwares are installed"

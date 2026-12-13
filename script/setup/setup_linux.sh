@@ -44,14 +44,6 @@ install_tools:python() {
   uv tool install pip-tools
 }
 
-install_tools:terraform() {
-  install_tools:asdf
-  asdf plugin add terraform https://github.com/asdf-community/asdf-hashicorp.git
-
-  asdf install terraform latest
-  asdf set --home terraform latest
-}
-
 install_tools:opentofu() {
   install_tools:asdf
   asdf plugin add opentofu https://github.com/virtualroot/asdf-opentofu.git
@@ -82,7 +74,6 @@ install_tools:dev() {
   install_tools:node
   install_tools:python
   install_tools:bun
-  install_tools:terraform
   install_tools:opentofu
 }
 
@@ -102,4 +93,5 @@ if [[ "${NO_INSTALL}" != "true" ]]; then
   fi
 fi
 configure_git "${src_dir}"
+configure_ssh
 configure_zsh "${src_dir}"
