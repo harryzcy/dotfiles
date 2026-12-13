@@ -34,7 +34,9 @@ if [ "$1" = attach ]; then
     shift
   done
 fi'
+  # shellcheck disable=SC2016 # expanded by the stub
   stub codesign 'exit "${CODESIGN_STATUS:-0}"'
+  # shellcheck disable=SC2016 # expanded by the stub
   stub spctl 'exit "${SPCTL_STATUS:-0}"'
 }
 
