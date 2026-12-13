@@ -1,6 +1,9 @@
 # dotfiles
 
-[![Dotfiles Test](https://github.com/harryzcy/dotfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/harryzcy/dotfiles/actions/workflows/ci.yml)
+[![Dotfiles Test](https://github.com/harryzcy/dotfiles/actions/workflows/test.yml/badge.svg)](https://github.com/harryzcy/dotfiles/actions/workflows/test.yml)
+[![Lint](https://github.com/harryzcy/dotfiles/actions/workflows/lint.yml/badge.svg)](https://github.com/harryzcy/dotfiles/actions/workflows/lint.yml)
+[![CodeQL](https://github.com/harryzcy/dotfiles/actions/workflows/codeql.yml/badge.svg)](https://github.com/harryzcy/dotfiles/actions/workflows/codeql.yml)
+[![License: MIT](https://img.shields.io/github/license/harryzcy/dotfiles)](LICENSE)
 
 ## Structure
 
