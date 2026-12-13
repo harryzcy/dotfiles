@@ -107,6 +107,9 @@ jobs:
           if [[ "${{ matrix.dev }}" == true ]]; then
             export IS_DEV_MACHINE=true
           fi
+          # The runner image ships /usr/share/zsh world-writable, which oh-my-zsh refuses to load
+          autoload -Uz compaudit
+          compaudit | xargs -r sudo chmod g-w,o-w
           source ~/.zshrc
           make test
         shell: zsh {0}
