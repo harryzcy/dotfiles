@@ -62,8 +62,7 @@ install_software() {
   install_dmg "Keka" "https://d.keka.io/" "/Applications/Keka.app/Contents/MacOS/Keka"
   install_zip "iTerm2" "https://iterm2.com/downloads/stable/latest" "/Applications/iTerm.app/Contents/MacOS/iTerm2"
 
-  if iina_version=$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/iina/iina/releases/latest | sed 's|.*/tag/||') &&
-    [[ "$iina_version" =~ ^v[0-9][0-9.]*$ ]]; then
+  if iina_version=$(iina_latest_version) && [[ "$iina_version" =~ ^v[0-9][0-9.]*$ ]]; then
     install_dmg "IINA" "https://dl-portal.iina.io/IINA.${iina_version}.dmg" "/Applications/IINA.app/Contents/MacOS/IINA"
   else
     echo "Failed to look up the latest IINA version"

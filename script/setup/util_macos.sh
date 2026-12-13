@@ -24,6 +24,10 @@ run_brew_install() {
   fi
 }
 
+iina_latest_version() {
+  curl -fsSLI -o /dev/null -w '%{url_effective}' https://github.com/iina/iina/releases/latest | sed 's|.*/tag/||'
+}
+
 # verify_app <app path> checks an app's code signature and Gatekeeper assessment
 verify_app() {
   if ! codesign --verify --deep --strict "$1"; then
