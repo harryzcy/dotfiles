@@ -12,7 +12,7 @@
 | **macos**   | config files for macOS, also imports `dev` |
 | **linux**   | config files for Linux machines, optionally imports `dev` |
 | **script**  | command script used by `make` targets and `dot` commands |
-| **test**    | test scripts used by `make test` |
+| **test**    | test scripts used by `make test`, and unit tests in `test/unit` run by `make test-unit` |
 
 ## Dot commands
 

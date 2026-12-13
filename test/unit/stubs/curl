@@ -1,0 +1,52 @@
+#!/bin/bash
+# Offline stand-in for curl, used by test_helper.bash's stub_curl.
+#
+# Serves each URL from CURL_SERVE_DIR by the URL's last path segment. Like curl,
+# every -o <file> or -O applies to the next URL in order; a URL without one is
+# written to stdout. A missing file, or a name matching the glob in CURL_FAIL,
+# exits 22 the way `curl -f` does on an HTTP error.
+
+echo "curl $*" >>"$STUB_LOG"
+
+outputs=()
+urls=()
+while [ $# -gt 0 ]; do
+  case $1 in
+  -o | --output)
+    outputs+=("$2")
+    shift 2
+    ;;
+  -O | --remote-name)
+    outputs+=("-O")
+    shift
+    ;;
+  -H | --header | -w | --write-out)
+    shift 2
+    ;;
+  -*)
+    shift
+    ;;
+  *)
+    urls+=("$1")
+    shift
+    ;;
+  esac
+done
+
+for i in "${!urls[@]}"; do
+  name=${urls[$i]##*/}
+  src="${CURL_SERVE_DIR}/${name}"
+  # shellcheck disable=SC2053 # CURL_FAIL is a glob
+  if [[ -n "${CURL_FAIL:-}" && "$name" == $CURL_FAIL ]] || [ ! -f "$src" ]; then
+    echo "curl: (22) The requested URL returned error: 404" >&2
+    exit 22
+  fi
+  dest=${outputs[$i]:-}
+  if [ -z "$dest" ]; then
+    cat "$src"
+  elif [ "$dest" = "-O" ]; then
+    cat "$src" >"$name"
+  else
+    cat "$src" >"$dest"
+  fi
+done
