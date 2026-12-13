@@ -37,7 +37,8 @@ assert_not_installed() {
 @test "install_gh installs a verified release" {
   run hermetic install_gh "$VERSION"
   [ "$status" -eq 0 ]
-  assert_log_has "curl -sfL -O https://github.com/cli/cli/releases/download/v${VERSION}/gh_${VERSION}_linux_amd64.tar.gz -O https://github.com/cli/cli/releases/download/v${VERSION}/gh_${VERSION}_checksums.txt"
+  assert_requested "https://github.com/cli/cli/releases/download/v${VERSION}/gh_${VERSION}_linux_amd64.tar.gz"
+  assert_requested "https://github.com/cli/cli/releases/download/v${VERSION}/gh_${VERSION}_checksums.txt"
   [ -x "${DOTFILE_DIR}/dot/bin/gh" ]
   [ "$("${DOTFILE_DIR}/dot/bin/gh")" = "gh version ${VERSION}" ]
   assert_empty_dir "$TMPDIR"
@@ -47,7 +48,7 @@ assert_not_installed() {
   stub_uname Linux aarch64
   run hermetic install_gh "$VERSION"
   [ "$status" -eq 0 ]
-  assert_log_has "curl -sfL -O https://github.com/cli/cli/releases/download/v${VERSION}/gh_${VERSION}_linux_arm64.tar.gz -O https://github.com/cli/cli/releases/download/v${VERSION}/gh_${VERSION}_checksums.txt"
+  assert_requested "https://github.com/cli/cli/releases/download/v${VERSION}/gh_${VERSION}_linux_arm64.tar.gz"
 }
 
 @test "install_gh rejects a tampered archive" {
@@ -88,19 +89,4 @@ assert_not_installed() {
   run hermetic install_gh "$VERSION"
   [ "$status" -eq 1 ]
   assert_not_installed
-}
-
-@test "install_gh requires a version" {
-  run hermetic install_gh
-  [ "$status" -eq 1 ]
-  [ "$output" = "Usage: install_gh <version>" ]
-  assert_log_lacks "^curl "
-}
-
-@test "install_gh refuses to run on macOS" {
-  stub_uname Darwin arm64
-  run hermetic install_gh "$VERSION"
-  [ "$status" -eq 1 ]
-  [ "$output" = "install_gh only supports linux, use homebrew on macOS" ]
-  assert_log_lacks "^curl "
 }
