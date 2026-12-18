@@ -77,6 +77,16 @@ install_tools:dev() {
   install_tools:opentofu
 }
 
+configure_claude() {
+  local dest="$HOME/.claude/rules"
+  mkdir -p "$HOME/.claude"
+  if [[ -e $dest && ! -L $dest ]]; then
+    echo "backup $dest to $dest.bak"
+    mv "$dest" "$dest.bak"
+  fi
+  create_symlink "${DOTFILE_DIR}/linux/claude/rules" "$dest"
+}
+
 if [[ "${CODESPACES}" == 'true' ]]; then
   src_dir="${DOTFILE_DIR}/codespace"
 else
@@ -95,3 +105,6 @@ fi
 configure_git "${src_dir}"
 configure_ssh
 configure_zsh "${src_dir}"
+if [[ "${IS_DEV_MACHINE}" = true ]]; then
+  configure_claude
+fi

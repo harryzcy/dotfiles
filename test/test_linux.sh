@@ -16,6 +16,7 @@ check_tools() {
     check_command bazelisk
     check_command cosign
     check_command gpg
+    check_sym_link "$HOME/.claude/rules"
   fi
 }
 
