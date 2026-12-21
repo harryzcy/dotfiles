@@ -17,7 +17,7 @@ jobs:
       macos_any_changed: ${{ steps.changed-files.outputs.macos_any_changed }}
       linux_any_changed: ${{ steps.changed-files.outputs.linux_any_changed }}
     steps:
-      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
 
@@ -60,7 +60,7 @@ jobs:
             dev: false
 
     steps:
-      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
 
@@ -124,7 +124,7 @@ jobs:
     env:
       CHANGED: ${{ (startsWith(matrix.os, 'macos') && needs.detect-files.outputs.macos_any_changed) || (startsWith(matrix.os, 'ubuntu') && needs.detect-files.outputs.linux_any_changed) }}
     steps:
-      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
 
